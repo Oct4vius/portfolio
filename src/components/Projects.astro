@@ -5,6 +5,7 @@ import type { ProjectMedia, SiteContent } from '../content';
 import fleetConsole from '../assets/fleet-console.webp';
 import fleetDecision from '../assets/fleet-decision.webp';
 import fleetDiagnosis from '../assets/fleet-diagnosis.webp';
+import reciboDesktop from '../assets/recibo-desktop.webp';
 import reciboHistory from '../assets/recibo-history.webp';
 import reciboHome from '../assets/recibo-home.webp';
 
@@ -19,13 +20,16 @@ const shots: Record<ProjectMedia['images'][number]['id'], ImageMetadata> = {
   'fleet-decision': fleetDecision,
   'recibo-home': reciboHome,
   'recibo-history': reciboHistory,
+  'recibo-desktop': reciboDesktop,
 };
 const shotSizes = {
-  panels: { widths: [280, 420, 560, 760], sizes: '(min-width: 44rem) 280px, (min-width: 32rem) 42vw, 80vw' },
-  phones: { widths: [240, 360, 480], sizes: '(min-width: 44rem) 224px, 42vw' },
+  panel: { widths: [280, 420, 560, 760], sizes: '(min-width: 44rem) 280px, (min-width: 32rem) 42vw, 80vw' },
+  phone: { widths: [240, 360, 480], sizes: '(min-width: 44rem) 192px, 42vw' },
+  desktop: { widths: [400, 600, 900, 1200], sizes: '(min-width: 44rem) 566px, 80vw' },
 };
+const isLandscape = (id: keyof typeof shots) => shots[id].width > shots[id].height;
 
-/** One entry per link: the panels share the full console capture, each phone screen opens itself. */
+/** One entry per link: the panels share the full console capture, each screen opens itself. */
 const linksOf = ({ layout, images }: ProjectMedia) =>
   layout === 'panels'
     ? [{ href: fleetConsole.src, images }]
@@ -48,9 +52,9 @@ const linksOf = ({ layout, images }: ProjectMedia) =>
           <figure class="media">
             <div class:list={['frame', project.media.layout]}>
               {linksOf(project.media).map((link) => (
-                <a class="shot" href={link.href} target="_blank" rel="noopener">
+                <a class:list={['shot', { landscape: project.media!.layout === 'screens' && isLandscape(link.images[0].id) }]} href={link.href} target="_blank" rel="noopener">
                   {link.images.map((image) => (
-                    <Image src={shots[image.id]} alt={image.alt} {...shotSizes[project.media!.layout]} />
+                    <Image src={shots[image.id]} alt={image.alt} {...shotSizes[project.media!.layout === 'panels' ? 'panel' : isLandscape(image.id) ? 'desktop' : 'phone']} />
                   ))}
                   <svg class="zoom" viewBox="0 0 16 16" aria-hidden="true">
                     <path d="M9.5 3H13v3.5M13 3 9 7M6.5 13H3V9.5M3 13l4-4" />
@@ -165,8 +169,9 @@ const linksOf = ({ layout, images }: ProjectMedia) =>
     background: var(--bg);
   }
 
-  .phones {
+  .screens {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     gap: 0.75rem;
   }
@@ -189,11 +194,16 @@ const linksOf = ({ layout, images }: ProjectMedia) =>
     border-radius: 8px;
   }
 
-  .phones .shot {
-    flex: 0 1 14rem;
+  /* Two phones per row; the 0.375rem is half the gap. */
+  .screens .shot {
+    flex: 0 1 min(12rem, calc(50% - 0.375rem));
   }
 
-  .phones .shot img {
+  .screens .shot.landscape {
+    flex-basis: 100%;
+  }
+
+  .screens .shot img {
     box-shadow: 0 0 0 1px var(--border);
   }
 

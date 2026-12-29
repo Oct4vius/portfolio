@@ -125,8 +125,8 @@ export const es: SiteContent = {
       summary:
         'Una app de Android que estoy construyendo, con una versión de escritorio para Windows. Conecta cuentas de Gmail y Outlook y convierte los correos de notificación de bancos dominicanos en un control de gastos con presupuestos, categorías e historial.',
       media: {
-        layout: 'phones',
-        caption: 'Pantallas de inicio e historial, con datos de prueba.',
+        layout: 'screens',
+        caption: 'Inicio e historial en Android, y la versión de Windows. Datos de prueba.',
         images: [
           {
             id: 'recibo-home',
@@ -135,6 +135,10 @@ export const es: SiteContent = {
           {
             id: 'recibo-history',
             alt: 'Pantalla de historial de Recibo: gráfico de barras del gasto por mes y desglose por categoría.',
+          },
+          {
+            id: 'recibo-desktop',
+            alt: 'Recibo para Windows: una barra lateral con todas las secciones y el mes actual con su total, presupuesto y gasto por categoría.',
           },
         ],
       },

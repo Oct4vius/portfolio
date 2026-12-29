@@ -13,10 +13,10 @@ export interface Job {
 
 /** Screenshots under a project's summary. The files are mapped by id in Projects.astro. */
 export interface ProjectMedia {
-  /** `panels`: details of one capture, sharing one link to all of it. `phones`: each image opens itself. */
-  layout: 'panels' | 'phones';
+  /** `panels`: details of one capture, sharing one link to all of it. `screens`: each image opens itself. */
+  layout: 'panels' | 'screens';
   caption: string;
-  images: { id: 'fleet-diagnosis' | 'fleet-decision' | 'recibo-home' | 'recibo-history'; alt: string }[];
+  images: { id: 'fleet-diagnosis' | 'fleet-decision' | 'recibo-home' | 'recibo-history' | 'recibo-desktop'; alt: string }[];
 }
 
 export interface Project {

@@ -28,7 +28,7 @@ for (const { path, status } of locales) {
     test('project screenshots load and open full size', async ({ page, request }) => {
       await page.goto(path);
       const shots = page.locator('#projects a.shot');
-      await expect(shots).toHaveCount(3);
+      await expect(shots).toHaveCount(4);
       for (const shot of await shots.all()) {
         await shot.scrollIntoViewIfNeeded();
         await expect(shot.locator('.zoom')).toBeVisible();

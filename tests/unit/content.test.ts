@@ -117,7 +117,7 @@ describe.each(locales)('content (%s)', (locale) => {
   test('screenshots have alt text and say the data is not real', () => {
     const shots = (id: string) => c.projects.find((p) => p.id === id)!.media;
     expect(shots('fleet')!.images.map((i) => i.id)).toEqual(['fleet-diagnosis', 'fleet-decision']);
-    expect(shots('recibo')!.images.map((i) => i.id)).toEqual(['recibo-home', 'recibo-history']);
+    expect(shots('recibo')!.images.map((i) => i.id)).toEqual(['recibo-home', 'recibo-history', 'recibo-desktop']);
     expect(shots('awards')).toBeUndefined();
     for (const media of [shots('fleet')!, shots('recibo')!]) {
       expect(media.caption).toMatch(/synthetic|sintéticos|demo data|datos de prueba/i);

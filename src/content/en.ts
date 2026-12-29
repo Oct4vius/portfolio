@@ -125,8 +125,8 @@ export const en: SiteContent = {
       summary:
         "An Android app I'm building, plus a desktop version for Windows. It links Gmail and Outlook accounts and turns Dominican bank notification emails into a spending tracker with budgets, categories and history.",
       media: {
-        layout: 'phones',
-        caption: 'Home and history screens, with demo data.',
+        layout: 'screens',
+        caption: 'Home and history on Android, and the Windows version. Demo data.',
         images: [
           {
             id: 'recibo-home',
@@ -135,6 +135,10 @@ export const en: SiteContent = {
           {
             id: 'recibo-history',
             alt: 'Recibo history screen: a bar chart of spending by month and a breakdown by category.',
+          },
+          {
+            id: 'recibo-desktop',
+            alt: 'Recibo for Windows: a sidebar with all sections, and this month with its total, budget and spending by category.',
           },
         ],
       },
