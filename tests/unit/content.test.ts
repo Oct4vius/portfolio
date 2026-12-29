@@ -103,15 +103,33 @@ describe.each(locales)('content (%s)', (locale) => {
     }
   });
 
+  test('fleet project does not overclaim', () => {
+    const fleet = c.projects.find((p) => p.id === 'fleet');
+    expect(fleet).toBeDefined();
+    expect(fleet!.summary).toMatch(/simulated|simulada/);
+    const text = [fleet!.summary, ...fleet!.points].join(' ');
+    // The code contains injected runs; the model itself resisted none of them.
+    expect(text).not.toMatch(/resist/i);
+    expect(text).not.toMatch(/hand-written|escrito a mano|production|producción/i);
+    expect(text).toMatch(/local Kubernetes|Kubernetes local/);
+  });
+
+  test('Python is not listed as a skill', () => {
+    expect(strings.filter((s) => /python/i.test(s))).toEqual([]);
+  });
+
   test('facts', () => {
     expect(c.locale).toBe(locale);
     expect(c.contact.email).toBe('armando2445@outlook.com');
-    expect(c.projects[0].id).toBe('recibo');
-    expect(c.projects[0].repo).toBe('https://github.com/Oct4vius/Recibo');
+    expect(c.projects.map((p) => p.id)).toEqual(['fleet', 'recibo', 'awards']);
+    expect(c.projects[0].repo).toBe('https://github.com/Oct4vius/fleet-incident-agent');
+    expect(c.projects[1].repo).toBe('https://github.com/Oct4vius/Recibo');
     const awards = c.projects.find((p) => p.id === 'awards');
     expect(awards).toBeDefined();
     expect(awards!.repo).toBeUndefined();
-    expect(awards!.status).toBeTruthy();
+    expect(awards!.status).toBe(locale === 'en' ? 'Paused' : 'En pausa');
+    expect(awards!.period).toBe(locale === 'en' ? 'Aug 2025 – Mar 2026' : 'ago 2025 – mar 2026');
+    expect(c.projects[0].period).toBe(locale === 'en' ? 'Dec 2026' : 'dic 2026');
     expect(c.contact.cvFile).toBe(
       locale === 'en' ? 'Octavio-Luperon-CV-EN.pdf' : 'Octavio-Luperon-CV-ES.pdf',
     );
@@ -136,6 +154,8 @@ test('EN/ES parity', () => {
   expect(es.jobs.map((j) => j.bullets.length)).toEqual(en.jobs.map((j) => j.bullets.length));
   expect(es.projects.map((p) => p.id)).toEqual(en.projects.map((p) => p.id));
   expect(es.projects.map((p) => p.repo)).toEqual(en.projects.map((p) => p.repo));
+  expect(es.projects.map((p) => p.stack)).toEqual(en.projects.map((p) => p.stack));
+  expect(es.projects.map((p) => p.points.length)).toEqual(en.projects.map((p) => p.points.length));
   expect(es.stack.map((g) => g.level)).toEqual(en.stack.map((g) => g.level));
   expect(es.stack.map((g) => g.items)).toEqual(en.stack.map((g) => g.items));
 });

@@ -77,6 +77,34 @@ export const en: SiteContent = {
   ],
   projects: [
     {
+      id: 'fleet',
+      name: 'Fleet Incident Triage Agent',
+      period: 'Dec 2026',
+      summary:
+        'An LLM agent that investigates incidents in a simulated fleet of warehouse robots. It reads logs, metrics and robot status with read-only tools, then submits a diagnosis with cited evidence and recommends an action.',
+      points: [
+        'I built an eval suite to measure the agent: 34 scenarios, 3 runs each, scored by deterministic code instead of another LLM. I used the results to keep or revert each change.',
+        'The model obeys instructions injected into logs and runbooks, so the defense is in code: a check flags that text and sends the run to a person. Contained runs went from 4 of 12 to 12 of 12.',
+        'In a React console, an operator reviews the evidence and approves or rejects the action. A fleet simulator in Go generates the robot data and runs the approved robot pauses.',
+        'The agent is a custom loop with no framework, on an open model that runs locally with Ollama. The services run on Docker Compose or a local Kubernetes cluster, and GitHub Actions runs the tests and builds the images.',
+      ],
+      stack: [
+        'TypeScript',
+        'Node.js',
+        'Fastify',
+        'Zod',
+        'React',
+        'Vite',
+        'Go',
+        'Ollama',
+        'Vitest',
+        'Docker Compose',
+        'Kubernetes (kind)',
+        'GitHub Actions',
+      ],
+      repo: 'https://github.com/Oct4vius/fleet-incident-agent',
+    },
+    {
       id: 'recibo',
       name: 'Recibo',
       period: 'Sep 2026 – present',
@@ -108,8 +136,8 @@ export const en: SiteContent = {
     {
       id: 'awards',
       name: 'Awards web application',
-      period: 'Aug 2025 – present',
-      status: 'In progress',
+      period: 'Aug 2025 – Mar 2026',
+      status: 'Paused',
       summary: 'A full-stack web app for managing award categories and voting on them.',
       points: [],
       stack: ['Angular', 'NestJS', 'Supabase', 'TypeORM'],
@@ -153,7 +181,7 @@ export const en: SiteContent = {
         'pgTAP',
       ],
     },
-    { label: 'Some experience', level: 'some', items: ['Python', 'AWS'] },
+    { label: 'Some experience', level: 'some', items: ['AWS'] },
   ],
   education: {
     degree: 'Software Development Technologist',

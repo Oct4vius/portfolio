@@ -12,7 +12,7 @@ export interface Job {
 }
 
 export interface Project {
-  id: 'recibo' | 'awards';
+  id: 'fleet' | 'recibo' | 'awards';
   name: string;
   period: string;
   status?: string;
@@ -41,7 +41,7 @@ export interface SiteContent {
   hero: { name: string; tagline: string; slogan: string; badge: string; avatarAlt: string };
   headings: { work: string; projects: string; stack: string; credentials: string; contact: string };
   jobs: Job[]; // newest first: sbg, newfold, mediarev
-  projects: Project[]; // recibo first (featured), then awards
+  projects: Project[]; // newest first; the ones with points get a full card
   stack: StackGroup[];
   education: { degree: string; school: string; year: string };
   certifications: Certification[];

@@ -77,6 +77,34 @@ export const es: SiteContent = {
   ],
   projects: [
     {
+      id: 'fleet',
+      name: 'Fleet Incident Triage Agent',
+      period: 'dic 2026',
+      summary:
+        'Un agente LLM que investiga incidentes en una flota simulada de robots de almacén. Lee logs, métricas y el estado de los robots con herramientas de solo lectura, entrega un diagnóstico con evidencia citada y recomienda una acción.',
+      points: [
+        'Construí una suite de evals para medir el agente: 34 escenarios, 3 corridas cada uno, evaluados con código determinista en vez de otro LLM. Con los resultados decidí qué cambios conservar y cuáles revertir.',
+        'El modelo obedece instrucciones inyectadas en logs y runbooks, así que la defensa está en el código: un chequeo detecta ese texto y envía la corrida a una persona. Las corridas contenidas pasaron de 4 de 12 a 12 de 12.',
+        'En una consola en React, un operador revisa la evidencia y aprueba o rechaza la acción. Un simulador de flota en Go genera los datos de los robots y ejecuta las pausas aprobadas.',
+        'El agente es un loop propio, sin framework, sobre un modelo abierto que corre en local con Ollama. Los servicios corren en Docker Compose o en un clúster de Kubernetes local, y GitHub Actions ejecuta los tests y construye las imágenes.',
+      ],
+      stack: [
+        'TypeScript',
+        'Node.js',
+        'Fastify',
+        'Zod',
+        'React',
+        'Vite',
+        'Go',
+        'Ollama',
+        'Vitest',
+        'Docker Compose',
+        'Kubernetes (kind)',
+        'GitHub Actions',
+      ],
+      repo: 'https://github.com/Oct4vius/fleet-incident-agent',
+    },
+    {
       id: 'recibo',
       name: 'Recibo',
       period: 'sep 2026 – presente',
@@ -108,8 +136,8 @@ export const es: SiteContent = {
     {
       id: 'awards',
       name: 'Aplicación web de premios',
-      period: 'ago 2025 – presente',
-      status: 'En desarrollo',
+      period: 'ago 2025 – mar 2026',
+      status: 'En pausa',
       summary: 'Una aplicación web full-stack para gestionar categorías de premios y votar en ellas.',
       points: [],
       stack: ['Angular', 'NestJS', 'Supabase', 'TypeORM'],
@@ -153,7 +181,7 @@ export const es: SiteContent = {
         'pgTAP',
       ],
     },
-    { label: 'Algo de experiencia', level: 'some', items: ['Python', 'AWS'] },
+    { label: 'Algo de experiencia', level: 'some', items: ['AWS'] },
   ],
   education: {
     degree: 'Tecnólogo en Desarrollo de Software',

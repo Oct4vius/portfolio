@@ -1,25 +1,35 @@
 import { expect, test } from '@playwright/test';
 
 const locales = [
-  { path: '/portfolio/', status: 'In progress' },
-  { path: '/portfolio/es/', status: 'En desarrollo' },
+  { path: '/portfolio/', status: 'Paused' },
+  { path: '/portfolio/es/', status: 'En pausa' },
 ];
 
 for (const { path, status } of locales) {
   test.describe(path, () => {
-    test('Recibo featured with repo link', async ({ page }) => {
-      await page.goto(path);
-      const link = page.locator('#projects a[href="https://github.com/Oct4vius/Recibo"]');
-      await expect(link).toHaveCount(1);
-      await expect(link).toHaveAttribute('target', '_blank');
-      await expect(link).toHaveAttribute('rel', /noopener/);
-    });
+    for (const [name, repo] of [
+      ['Fleet Incident Triage Agent', 'https://github.com/Oct4vius/fleet-incident-agent'],
+      ['Recibo', 'https://github.com/Oct4vius/Recibo'],
+    ]) {
+      test(`${name} shows its points and repo link`, async ({ page }) => {
+        await page.goto(path);
+        const card = page
+          .locator('#projects article')
+          .filter({ has: page.getByRole('heading', { name, exact: true }) });
+        await expect(card.locator('.points li')).toHaveCount(4);
+        const link = card.locator(`a[href="${repo}"]`);
+        await expect(link).toHaveCount(1);
+        await expect(link).toHaveAccessibleName(new RegExp(name));
+        await expect(link).toHaveAttribute('target', '_blank');
+        await expect(link).toHaveAttribute('rel', /noopener/);
+      });
+    }
 
-    test('Awards in progress, no link', async ({ page }) => {
+    test('Awards paused, no link', async ({ page }) => {
       await page.goto(path);
       await expect(page.locator('#projects')).toContainText(status);
       await expect(page.locator('a[href*="milky" i]')).toHaveCount(0);
-      await expect(page.locator('#projects a')).toHaveCount(1);
+      await expect(page.locator('#projects a')).toHaveCount(2);
     });
 
     test('stack has no percentages', async ({ page }) => {

@@ -6,47 +6,47 @@ interface Props {
 }
 
 const { projects, ui } = Astro.props.content;
-const [featured, ...others] = projects;
 ---
 
-<article class="featured">
-  <header class="head">
-    <h3 class="title">{featured.name}</h3>
-    <span class="meta mono">{featured.period}</span>
-  </header>
-  <p class="summary">{featured.summary}</p>
-  <ul class="points">
-    {featured.points.map((point) => <li>{point}</li>)}
-  </ul>
-  <ul class="tags" aria-label={featured.name}>
-    {featured.stack.map((tag) => <li class="tag">{tag}</li>)}
-  </ul>
-  {
-    featured.repo && (
-      <a class="repo mono" href={featured.repo} target="_blank" rel="noopener">
-        {ui.viewRepo}
-        <span aria-hidden="true">↗</span>
-      </a>
-    )
-  }
-</article>
-
 {
-  others.map((project) => (
-    <article class="minor">
-      <header class="head">
-        <h3 class="title">{project.name}</h3>
-        <span class="meta mono">{project.period}</span>
-        {project.status && <span class="status mono">{project.status}</span>}
-      </header>
-      <p class="summary">{project.summary}</p>
-      <ul class="tags" aria-label={project.name}>
-        {project.stack.map((tag) => (
-          <li class="tag">{tag}</li>
-        ))}
-      </ul>
-    </article>
-  ))
+  projects.map((project, i) => {
+    // Projects with technical points get a full card; the first one also gets the accent.
+    const full = project.points.length > 0;
+    return (
+      <article class:list={[full ? 'full' : 'minor', { featured: i === 0 }]}>
+        <header class="head">
+          <h3 class="title">{project.name}</h3>
+          <span class="meta mono">{project.period}</span>
+          {project.status && <span class="status mono">{project.status}</span>}
+        </header>
+        <p class="summary">{project.summary}</p>
+        {full && (
+          <ul class="points">
+            {project.points.map((point) => (
+              <li>{point}</li>
+            ))}
+          </ul>
+        )}
+        <ul class="tags" aria-label={project.name}>
+          {project.stack.map((tag) => (
+            <li class="tag">{tag}</li>
+          ))}
+        </ul>
+        {project.repo && (
+          <a
+            class="repo mono"
+            href={project.repo}
+            target="_blank"
+            rel="noopener"
+            aria-label={`${ui.viewRepo}: ${project.name}`}
+          >
+            {ui.viewRepo}
+            <span aria-hidden="true">↗</span>
+          </a>
+        )}
+      </article>
+    );
+  })
 }
 
 <style>
@@ -55,16 +55,22 @@ const [featured, ...others] = projects;
     padding: 0;
   }
 
-  .featured {
+  article + article {
+    margin-top: 1rem;
+  }
+
+  .full {
     padding: 1.5rem;
     border: 1px solid var(--border);
-    border-top: 2px solid var(--accent);
     border-radius: 10px;
     background: color-mix(in srgb, var(--fg) 3%, var(--bg));
   }
 
+  .featured {
+    border-top: 2px solid var(--accent);
+  }
+
   .minor {
-    margin-top: 1rem;
     padding: 1rem 1.25rem;
     border: 1px solid var(--border);
     border-radius: 10px;
