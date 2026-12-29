@@ -16,11 +16,22 @@ export interface ProjectMedia {
   /** `panels`: details of one capture, sharing one link to all of it. `screens`: each image opens itself. */
   layout: 'panels' | 'screens';
   caption: string;
-  images: { id: 'fleet-diagnosis' | 'fleet-decision' | 'recibo-home' | 'recibo-history' | 'recibo-desktop'; alt: string }[];
+  images: {
+    id:
+      | 'fleet-diagnosis'
+      | 'fleet-decision'
+      | 'recibo-home'
+      | 'recibo-history'
+      | 'recibo-desktop'
+      | 'milky-gala'
+      | 'milky-categories'
+      | 'milky-voting';
+    alt: string;
+  }[];
 }
 
 export interface Project {
-  id: 'fleet' | 'recibo' | 'awards';
+  id: 'fleet' | 'recibo' | 'milky';
   name: string;
   period: string;
   status?: string;

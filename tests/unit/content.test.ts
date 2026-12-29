@@ -85,7 +85,7 @@ describe.each(locales)('content (%s)', (locale) => {
   });
 
   test('no forbidden names or private data', () => {
-    for (const re of [/milky/i, /829/, /miramar/i, /salary|salario/i]) {
+    for (const re of [/829/, /miramar/i, /salary|salario/i]) {
       expect(strings.filter((s) => re.test(s))).toEqual([]);
     }
   });
@@ -118,8 +118,8 @@ describe.each(locales)('content (%s)', (locale) => {
     const shots = (id: string) => c.projects.find((p) => p.id === id)!.media;
     expect(shots('fleet')!.images.map((i) => i.id)).toEqual(['fleet-diagnosis', 'fleet-decision']);
     expect(shots('recibo')!.images.map((i) => i.id)).toEqual(['recibo-home', 'recibo-history', 'recibo-desktop']);
-    expect(shots('awards')).toBeUndefined();
-    for (const media of [shots('fleet')!, shots('recibo')!]) {
+    expect(shots('milky')!.images.map((i) => i.id)).toEqual(['milky-gala', 'milky-categories', 'milky-voting']);
+    for (const media of [shots('fleet')!, shots('recibo')!, shots('milky')!]) {
       expect(media.caption).toMatch(/synthetic|sintéticos|demo data|datos de prueba/i);
       for (const image of media.images) expect(image.alt.length).toBeGreaterThan(30);
     }
@@ -132,6 +132,16 @@ describe.each(locales)('content (%s)', (locale) => {
     expect(recibo.stack).toContain('Tauri');
   });
 
+  test('Milky Awards credits Claude Code and claims no usage', () => {
+    const milky = c.projects.find((p) => p.id === 'milky')!;
+    const text = [milky.summary, ...milky.points].join(' ');
+    expect(text).toMatch(/Claude Code (wrote most of the code|escribió la mayor parte del código)/);
+    // The first gala hasn't happened yet, and this version dropped the old backend.
+    expect(text).not.toMatch(/\d+ (users|votes|usuarios|votos)/i);
+    expect(milky.stack).not.toContain('NestJS');
+    expect(milky.stack).not.toContain('TypeORM');
+  });
+
   test('Python is not listed as a skill', () => {
     expect(strings.filter((s) => /python/i.test(s))).toEqual([]);
   });
@@ -139,14 +149,11 @@ describe.each(locales)('content (%s)', (locale) => {
   test('facts', () => {
     expect(c.locale).toBe(locale);
     expect(c.contact.email).toBe('armando2445@outlook.com');
-    expect(c.projects.map((p) => p.id)).toEqual(['fleet', 'recibo', 'awards']);
+    expect(c.projects.map((p) => p.id)).toEqual(['fleet', 'recibo', 'milky']);
     expect(c.projects[0].repo).toBe('https://github.com/Oct4vius/fleet-incident-agent');
     expect(c.projects[1].repo).toBe('https://github.com/Oct4vius/Recibo');
-    const awards = c.projects.find((p) => p.id === 'awards');
-    expect(awards).toBeDefined();
-    expect(awards!.repo).toBeUndefined();
-    expect(awards!.status).toBe(locale === 'en' ? 'Paused' : 'En pausa');
-    expect(awards!.period).toBe(locale === 'en' ? 'Aug 2025 – Mar 2026' : 'ago 2025 – mar 2026');
+    expect(c.projects[2].repo).toBe('https://github.com/Oct4vius/milky-awards-full');
+    expect(c.projects[2].period).toBe(locale === 'en' ? 'Dec 2026' : 'dic 2026');
     expect(c.projects[0].period).toBe(locale === 'en' ? 'Dec 2026' : 'dic 2026');
     expect(c.contact.cvFile).toBe(
       locale === 'en' ? 'Octavio-Luperon-CV-EN.pdf' : 'Octavio-Luperon-CV-ES.pdf',

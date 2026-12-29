@@ -1,15 +1,11 @@
 import { expect, test } from '@playwright/test';
 
-const locales = [
-  { path: '/portfolio/', status: 'Paused' },
-  { path: '/portfolio/es/', status: 'En pausa' },
-];
-
-for (const { path, status } of locales) {
+for (const path of ['/portfolio/', '/portfolio/es/']) {
   test.describe(path, () => {
     for (const [name, repo, points] of [
       ['Fleet Incident Triage Agent', 'https://github.com/Oct4vius/fleet-incident-agent', 4],
       ['Recibo', 'https://github.com/Oct4vius/Recibo', 5],
+      ['Milky Awards', 'https://github.com/Oct4vius/milky-awards-full', 5],
     ] as const) {
       test(`${name} shows its points and repo link`, async ({ page }) => {
         await page.goto(path);
@@ -28,7 +24,7 @@ for (const { path, status } of locales) {
     test('project screenshots load and open full size', async ({ page, request }) => {
       await page.goto(path);
       const shots = page.locator('#projects a.shot');
-      await expect(shots).toHaveCount(4);
+      await expect(shots).toHaveCount(7);
       for (const shot of await shots.all()) {
         await shot.scrollIntoViewIfNeeded();
         await expect(shot.locator('.zoom')).toBeVisible();
@@ -41,11 +37,10 @@ for (const { path, status } of locales) {
       }
     });
 
-    test('Awards paused, no link', async ({ page }) => {
+    test('Milky Awards links its repo, not the private site', async ({ page }) => {
       await page.goto(path);
-      await expect(page.locator('#projects')).toContainText(status);
-      await expect(page.locator('a[href*="milky" i]')).toHaveCount(0);
-      await expect(page.locator('#projects a.repo')).toHaveCount(2);
+      await expect(page.locator('a[href*="vercel.app"]')).toHaveCount(0);
+      await expect(page.locator('#projects a.repo')).toHaveCount(3);
     });
 
     test('stack has no percentages', async ({ page }) => {

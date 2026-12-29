@@ -168,13 +168,50 @@ export const en: SiteContent = {
       repo: 'https://github.com/Oct4vius/Recibo',
     },
     {
-      id: 'awards',
-      name: 'Awards web application',
-      period: 'Aug 2025 – Mar 2026',
-      status: 'Paused',
-      summary: 'A full-stack web app for managing award categories and voting on them.',
-      points: [],
-      stack: ['Angular', 'NestJS', 'Supabase', 'TypeORM'],
+      id: 'milky',
+      name: 'Milky Awards',
+      period: 'Dec 2026',
+      summary:
+        'A private awards site for a group of friends. They suggest categories, nominate and vote, then watch the winners revealed in a live gala on a shared screen.',
+      media: {
+        layout: 'screens',
+        caption: 'The live gala, and the categories and voting screens on a phone. Demo data.',
+        images: [
+          {
+            id: 'milky-gala',
+            alt: 'Milky Awards gala: four finalists in glasses of milk. One glass has spilled over, and that finalist wins the award.',
+          },
+          {
+            id: 'milky-categories',
+            alt: 'Milky Awards categories screen on a phone: suggested awards, each with its number of supporters.',
+          },
+          {
+            id: 'milky-voting',
+            alt: 'Milky Awards voting screen on a phone: one award with its four finalists and a single vote to give.',
+          },
+        ],
+      },
+      points: [
+        'The rules for cutoffs, ties, deadlines and winners live in tested Postgres functions, with Row Level Security and no direct writes to the tables.',
+        "Results stay secret until the reveal. Postgres computes each winner at that moment, and the API returns nothing early, even to admins.",
+        'The gala is animated with GSAP and runs from the keyboard. After a page reload, it picks up where it was.',
+        'Over 700 automated tests in pgTAP and Vitest, plus Playwright runs on mobile and desktop, all in GitHub Actions.',
+        'I defined the product, made the design decisions and tested each stage. Claude Code wrote most of the code.',
+      ],
+      stack: [
+        'Angular',
+        'TypeScript',
+        'Tailwind CSS',
+        'Supabase',
+        'PostgreSQL',
+        'GSAP',
+        'pgTAP',
+        'Vitest',
+        'Playwright',
+        'GitHub Actions',
+        'Vercel',
+      ],
+      repo: 'https://github.com/Oct4vius/milky-awards-full',
     },
   ],
   stack: [

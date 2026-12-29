@@ -168,13 +168,50 @@ export const es: SiteContent = {
       repo: 'https://github.com/Oct4vius/Recibo',
     },
     {
-      id: 'awards',
-      name: 'Aplicación web de premios',
-      period: 'ago 2025 – mar 2026',
-      status: 'En pausa',
-      summary: 'Una aplicación web full-stack para gestionar categorías de premios y votar en ellas.',
-      points: [],
-      stack: ['Angular', 'NestJS', 'Supabase', 'TypeORM'],
+      id: 'milky',
+      name: 'Milky Awards',
+      period: 'dic 2026',
+      summary:
+        'Una web privada de premios para un grupo de amigos. Sugieren categorías, nominan y votan, y luego ven cómo se revelan los ganadores en una gala en vivo, en pantalla compartida.',
+      media: {
+        layout: 'screens',
+        caption: 'La gala en vivo, y las pantallas de categorías y votación en un teléfono. Datos de prueba.',
+        images: [
+          {
+            id: 'milky-gala',
+            alt: 'Gala de Milky Awards: cuatro finalistas en vasos de leche. A uno se le derramó el vaso, y ese gana el premio.',
+          },
+          {
+            id: 'milky-categories',
+            alt: 'Pantalla de categorías de Milky Awards en un teléfono: premios sugeridos, cada uno con su número de apoyos.',
+          },
+          {
+            id: 'milky-voting',
+            alt: 'Pantalla de votación de Milky Awards en un teléfono: un premio con sus cuatro finalistas y un solo voto para dar.',
+          },
+        ],
+      },
+      points: [
+        'Las reglas de cortes, empates, plazos y ganadores viven en funciones de Postgres con pruebas, con Row Level Security y sin escritura directa en las tablas.',
+        'Los resultados son secretos hasta que se revelan. Postgres calcula cada ganador en ese momento, y la API no devuelve nada antes, tampoco a los admins.',
+        'La gala está animada con GSAP y se maneja con el teclado. Si se recarga la página, sigue donde iba.',
+        'Más de 700 pruebas automáticas en pgTAP y Vitest, y recorridos con Playwright en móvil y escritorio, todo en GitHub Actions.',
+        'Definí el producto, tomé las decisiones de diseño y probé cada etapa. Claude Code escribió la mayor parte del código.',
+      ],
+      stack: [
+        'Angular',
+        'TypeScript',
+        'Tailwind CSS',
+        'Supabase',
+        'PostgreSQL',
+        'GSAP',
+        'pgTAP',
+        'Vitest',
+        'Playwright',
+        'GitHub Actions',
+        'Vercel',
+      ],
+      repo: 'https://github.com/Oct4vius/milky-awards-full',
     },
   ],
   stack: [
