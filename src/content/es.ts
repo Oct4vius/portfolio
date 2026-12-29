@@ -82,6 +82,20 @@ export const es: SiteContent = {
       period: 'dic 2026',
       summary:
         'Un agente LLM que investiga incidentes en una flota simulada de robots de almacén. Lee logs, métricas y el estado de los robots con herramientas de solo lectura, entrega un diagnóstico con evidencia citada y recomienda una acción.',
+      media: {
+        layout: 'panels',
+        caption: 'Diagnóstico y decisión humana en la consola del operador, de una corrida grabada. Todos los datos son sintéticos.',
+        images: [
+          {
+            id: 'fleet-diagnosis',
+            alt: 'Panel de diagnóstico de una alerta de batería de un robot: causa raíz, confianza, acción recomendada y la evidencia que la respalda.',
+          },
+          {
+            id: 'fleet-decision',
+            alt: 'Panel de decisión: por qué una persona revisa este incidente y los botones para aprobar o rechazar la acción.',
+          },
+        ],
+      },
       points: [
         'Construí una suite de evals para medir el agente: 34 escenarios, 3 corridas cada uno, evaluados con código determinista en vez de otro LLM. Con los resultados decidí qué cambios conservar y cuáles revertir.',
         'El modelo obedece instrucciones inyectadas en logs y runbooks, así que la defensa está en el código: un chequeo detecta ese texto y envía la corrida a una persona. Las corridas contenidas pasaron de 4 de 12 a 12 de 12.',
@@ -109,12 +123,27 @@ export const es: SiteContent = {
       name: 'Recibo',
       period: 'sep 2026 – presente',
       summary:
-        'Una app de Android que estoy construyendo. Conecta cuentas de Gmail y Outlook y convierte los correos de notificación de bancos dominicanos en un control de gastos con presupuestos, categorías e historial.',
+        'Una app de Android que estoy construyendo, con una versión de escritorio para Windows. Conecta cuentas de Gmail y Outlook y convierte los correos de notificación de bancos dominicanos en un control de gastos con presupuestos, categorías e historial.',
+      media: {
+        layout: 'phones',
+        caption: 'Pantallas de inicio e historial, con datos de prueba.',
+        images: [
+          {
+            id: 'recibo-home',
+            alt: 'Pantalla de inicio de Recibo: gasto de la semana y del mes frente al presupuesto, y los últimos movimientos.',
+          },
+          {
+            id: 'recibo-history',
+            alt: 'Pantalla de historial de Recibo: gráfico de barras del gasto por mes y desglose por categoría.',
+          },
+        ],
+      },
       points: [
         'OAuth 2.0 con PKCE y permisos de solo lectura. Una Edge Function intercambia el código y guarda los refresh tokens en Supabase Vault, así el teléfono nunca guarda tokens de correo.',
         'El correo se sincroniza cada 15 minutos con pg_cron y una Edge Function. Parsers basados en reglas leen los correos del BHD y están probados con fixtures anonimizados.',
         'Las tasas USD/DOP diarias vienen del Banco Central (BCRD). Row Level Security y migraciones SQL mantienen aislados los datos de cada usuario.',
         'Tests unitarios en Vitest, tests en Deno para los parsers y las Edge Functions, y tests de base de datos con pgTAP, todo corriendo en un pipeline de CI en GitHub Actions.',
+        'La versión de Windows (Tauri y React) tiene un diseño más minimalista: sus secciones están siempre visibles en una barra lateral, sin menús escondidos. Reutiliza la lógica de datos de la app móvil e imprime reportes mensuales y anuales.',
       ],
       stack: [
         'React Native',
@@ -127,6 +156,7 @@ export const es: SiteContent = {
         'pg_cron',
         'TanStack Query',
         'NativeWind',
+        'Tauri',
         'Vitest',
         'pgTAP',
         'GitHub Actions',

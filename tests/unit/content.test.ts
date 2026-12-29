@@ -114,6 +114,24 @@ describe.each(locales)('content (%s)', (locale) => {
     expect(text).toMatch(/local Kubernetes|Kubernetes local/);
   });
 
+  test('screenshots have alt text and say the data is not real', () => {
+    const shots = (id: string) => c.projects.find((p) => p.id === id)!.media;
+    expect(shots('fleet')!.images.map((i) => i.id)).toEqual(['fleet-diagnosis', 'fleet-decision']);
+    expect(shots('recibo')!.images.map((i) => i.id)).toEqual(['recibo-home', 'recibo-history']);
+    expect(shots('awards')).toBeUndefined();
+    for (const media of [shots('fleet')!, shots('recibo')!]) {
+      expect(media.caption).toMatch(/synthetic|sintéticos|demo data|datos de prueba/i);
+      for (const image of media.images) expect(image.alt.length).toBeGreaterThan(30);
+    }
+  });
+
+  test('Recibo mentions its Windows desktop version', () => {
+    const recibo = c.projects.find((p) => p.id === 'recibo')!;
+    expect(recibo.summary).toMatch(/Windows/);
+    expect(recibo.points.filter((p) => /Tauri/.test(p) && /minimalist/i.test(p))).toHaveLength(1);
+    expect(recibo.stack).toContain('Tauri');
+  });
+
   test('Python is not listed as a skill', () => {
     expect(strings.filter((s) => /python/i.test(s))).toEqual([]);
   });

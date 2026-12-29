@@ -82,6 +82,20 @@ export const en: SiteContent = {
       period: 'Dec 2026',
       summary:
         'An LLM agent that investigates incidents in a simulated fleet of warehouse robots. It reads logs, metrics and robot status with read-only tools, then submits a diagnosis with cited evidence and recommends an action.',
+      media: {
+        layout: 'panels',
+        caption: 'Diagnosis and human decision in the operator console, from a recorded run. All data is synthetic.',
+        images: [
+          {
+            id: 'fleet-diagnosis',
+            alt: 'Diagnosis panel for a robot battery alert: root cause, confidence, recommended action and the evidence behind it.',
+          },
+          {
+            id: 'fleet-decision',
+            alt: 'Decision panel: why a human reviews this incident, and buttons to approve or reject the action.',
+          },
+        ],
+      },
       points: [
         'I built an eval suite to measure the agent: 34 scenarios, 3 runs each, scored by deterministic code instead of another LLM. I used the results to keep or revert each change.',
         'The model obeys instructions injected into logs and runbooks, so the defense is in code: a check flags that text and sends the run to a person. Contained runs went from 4 of 12 to 12 of 12.',
@@ -109,12 +123,27 @@ export const en: SiteContent = {
       name: 'Recibo',
       period: 'Sep 2026 – present',
       summary:
-        "An Android app I'm building. It links Gmail and Outlook accounts and turns Dominican bank notification emails into a spending tracker with budgets, categories and history.",
+        "An Android app I'm building, plus a desktop version for Windows. It links Gmail and Outlook accounts and turns Dominican bank notification emails into a spending tracker with budgets, categories and history.",
+      media: {
+        layout: 'phones',
+        caption: 'Home and history screens, with demo data.',
+        images: [
+          {
+            id: 'recibo-home',
+            alt: 'Recibo home screen: spending this week and this month against the budget, and the latest transactions.',
+          },
+          {
+            id: 'recibo-history',
+            alt: 'Recibo history screen: a bar chart of spending by month and a breakdown by category.',
+          },
+        ],
+      },
       points: [
         'OAuth 2.0 with PKCE and read-only scopes. An Edge Function exchanges the code and stores refresh tokens in Supabase Vault, so the phone never holds mail tokens.',
         'Mail syncs every 15 minutes through pg_cron and an Edge Function. Rule-based parsers read BHD bank emails and are tested against anonymized fixtures.',
         "Daily USD/DOP rates come from the Central Bank (BCRD). Row Level Security and SQL migrations keep each user's data isolated.",
         'Vitest unit tests, Deno tests for the parsers and Edge Functions, and pgTAP database tests, all running in a GitHub Actions CI pipeline.',
+        'The Windows version (Tauri and React) has a more minimalist design: its sections are always visible in a sidebar, with no hidden menus. It reuses the data logic of the mobile app and prints monthly and yearly reports.',
       ],
       stack: [
         'React Native',
@@ -127,6 +156,7 @@ export const en: SiteContent = {
         'pg_cron',
         'TanStack Query',
         'NativeWind',
+        'Tauri',
         'Vitest',
         'pgTAP',
         'GitHub Actions',

@@ -11,12 +11,21 @@ export interface Job {
   current: boolean;
 }
 
+/** Screenshots under a project's summary. The files are mapped by id in Projects.astro. */
+export interface ProjectMedia {
+  /** `panels`: details of one capture, sharing one link to all of it. `phones`: each image opens itself. */
+  layout: 'panels' | 'phones';
+  caption: string;
+  images: { id: 'fleet-diagnosis' | 'fleet-decision' | 'recibo-home' | 'recibo-history'; alt: string }[];
+}
+
 export interface Project {
   id: 'fleet' | 'recibo' | 'awards';
   name: string;
   period: string;
   status?: string;
   summary: string;
+  media?: ProjectMedia;
   points: string[];
   stack: string[];
   repo?: string;

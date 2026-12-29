@@ -68,3 +68,21 @@ test('press still scales without reduced motion', async ({ page }) => {
   expect(await button.evaluate((el) => getComputedStyle(el).transform)).not.toBe('none');
   await page.mouse.up();
 });
+
+for (const reducedMotion of ['no-preference', 'reduce'] as const) {
+  test(`screenshot press feedback (${reducedMotion})`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion });
+    await page.goto('/portfolio/');
+    for (const shot of await page.locator('#projects a.shot').all()) {
+      await shot.scrollIntoViewIfNeeded();
+      await shot.hover();
+      await page.mouse.down();
+      const transform = () => shot.evaluate((el) => getComputedStyle(el).transform);
+      if (reducedMotion === 'reduce') expect(await transform()).toBe('none');
+      else await expect.poll(transform).toBe('matrix(0.98, 0, 0, 0.98, 0, 0)');
+      // Release away from the link so it does not open.
+      await page.mouse.move(0, 0);
+      await page.mouse.up();
+    }
+  });
+}

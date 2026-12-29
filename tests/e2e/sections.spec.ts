@@ -7,16 +7,16 @@ const locales = [
 
 for (const { path, status } of locales) {
   test.describe(path, () => {
-    for (const [name, repo] of [
-      ['Fleet Incident Triage Agent', 'https://github.com/Oct4vius/fleet-incident-agent'],
-      ['Recibo', 'https://github.com/Oct4vius/Recibo'],
-    ]) {
+    for (const [name, repo, points] of [
+      ['Fleet Incident Triage Agent', 'https://github.com/Oct4vius/fleet-incident-agent', 4],
+      ['Recibo', 'https://github.com/Oct4vius/Recibo', 5],
+    ] as const) {
       test(`${name} shows its points and repo link`, async ({ page }) => {
         await page.goto(path);
         const card = page
           .locator('#projects article')
           .filter({ has: page.getByRole('heading', { name, exact: true }) });
-        await expect(card.locator('.points li')).toHaveCount(4);
+        await expect(card.locator('.points li')).toHaveCount(points);
         const link = card.locator(`a[href="${repo}"]`);
         await expect(link).toHaveCount(1);
         await expect(link).toHaveAccessibleName(new RegExp(name));
@@ -25,11 +25,27 @@ for (const { path, status } of locales) {
       });
     }
 
+    test('project screenshots load and open full size', async ({ page, request }) => {
+      await page.goto(path);
+      const shots = page.locator('#projects a.shot');
+      await expect(shots).toHaveCount(3);
+      for (const shot of await shots.all()) {
+        await shot.scrollIntoViewIfNeeded();
+        await expect(shot.locator('.zoom')).toBeVisible();
+        for (const img of await shot.locator('img').all()) {
+          await expect(img).toHaveAttribute('alt', /.{30,}/);
+          await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
+        }
+        const full = await request.get((await shot.getAttribute('href'))!);
+        expect(full.headers()['content-type']).toBe('image/webp');
+      }
+    });
+
     test('Awards paused, no link', async ({ page }) => {
       await page.goto(path);
       await expect(page.locator('#projects')).toContainText(status);
       await expect(page.locator('a[href*="milky" i]')).toHaveCount(0);
-      await expect(page.locator('#projects a')).toHaveCount(2);
+      await expect(page.locator('#projects a.repo')).toHaveCount(2);
     });
 
     test('stack has no percentages', async ({ page }) => {
